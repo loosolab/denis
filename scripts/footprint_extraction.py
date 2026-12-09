@@ -441,9 +441,9 @@ def footprint_extraction(fasta,
         ##### find footprints #####
         entry = bed.loc[index]
 
-        chr = entry[0]
-        start = entry[1]
-        stop = entry[2]
+        chr = entry["chr"]
+        start = entry["start"]
+        stop = entry["end"]
 
         # extract scores from bigwig
         scores = np.nan_to_num(np.array(bigwig.values(chr, start, stop)))
