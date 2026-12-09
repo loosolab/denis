@@ -5,6 +5,7 @@ channels:
   - conda-forge
 
 dependencies:
+  - python>=3.9 # unpinned, the solver may pick python 3.6, which snakemake cannot use for scripts
   - goatools
   - biopython>=1.79 # fixes import Bio not found
   - pandas

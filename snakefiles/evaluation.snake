@@ -23,7 +23,7 @@ rule motif_evaluation:
         os.path.join(OUTPUTDIR, "2_discovery/2_processed_motif/done.txt"),
         d_motifs=get_discovered,
         c_motifs=get_control,
-        db=config["footprint"]["motif_file"]
+        db=config["footprint"]["motif_file"] or [] # empty string is not a valid input path
     output:
         heatmap=os.path.join(OUTPUTDIR, "3_evaluation/motif_evaluation/new_vs_db_heatmap.pdf"),
         lineplot=os.path.join(OUTPUTDIR, "3_evaluation/motif_evaluation/new_vs_db_lineplot.pdf"),
