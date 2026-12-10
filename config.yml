@@ -104,6 +104,11 @@ evaluation:
 
 annotation:
   gtf: '' # Leave empty to skip annotation
+  # UROPA queries; every queried feature type (gtf column 3) must exist in the gtf, or annotation fails.
+  # Query names are the categories of the feature enrichment plot; sites without a hit are 'Other'.
+  # Default: 'promoter' (1000 bp upstream to 500 bp downstream of the gene start) and 'gene_body', first match wins (priority).
+  # E.g. add {"name": "distal", "feature": "gene", "feature.anchor": "start", "distance": 50000} for distal sites;
+  # note that GO enrichment uses all annotated genes, so wide windows dilute it.
   config_template: 'uropa_template.json'
   # select groups to annotate:
   #  discovered = 'motif_\d+_motif_\d+'
