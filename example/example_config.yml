@@ -55,7 +55,7 @@ motif:
     # Minimum and maximum allowed motif width
     min_len: 4
     max_len: 10 # max len must be <= footprint min_size (ONLY for mod = oops)
-    # Minimum e-value a motif must have
+    # Minimum e-value a motif must have. Set <= 0 to disable; MEME then stops after nmotifs motifs per iteration.
     e_value: 0.05
     # Sequence binding model
     # oops: Exactly one binding position per sequence

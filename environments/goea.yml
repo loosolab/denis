@@ -9,3 +9,4 @@ dependencies:
   - goatools
   - biopython>=1.79 # fixes import Bio not found
   - pandas
+  - statsmodels<0.15 # goatools imports multipletests from statsmodels.sandbox, removed in 0.15

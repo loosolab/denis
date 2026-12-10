@@ -14,16 +14,19 @@ def chunks(lst, n):
 # load gtf
 gtf = pd.read_csv(snakemake.input.gtf, sep="\t", header=None)
 
-# get gene id to identify organism
-for gene in gtf[8].str.extract(r'gene_id "(.+?)".*$')[0]:
-    if str(gene).startswith("ENS"):
-        break
+# get ensembl gene ids to identify organism
+gene_ids = gtf[8].str.extract(r'gene_id "(.+?)"')[0].dropna()
+gene_ids = set(gene_ids[gene_ids.str.startswith("ENS")])
 
 # load gene2ensembl
 # contains taxid and entrez to ensembl id mapping
 gene2ensembl = pd.read_csv(snakemake.input.gene2ensembl, sep="\t")
 
-taxid = gene2ensembl.loc[gene2ensembl["Ensembl_gene_identifier"] == gene, "#tax_id"].values[0]
+# not every ensembl gene has an entrez entry (e.g. the first human gene DDX11L1), so match all ids
+taxids = gene2ensembl.loc[gene2ensembl["Ensembl_gene_identifier"].isin(gene_ids), "#tax_id"]
+if taxids.empty:
+    raise ValueError("None of the Ensembl gene ids in the GTF were found in gene2ensembl; cannot determine the organism.")
+taxid = taxids.mode()[0]
 
 # ----- get protein coding genes ----- #
 # ncbi search term
