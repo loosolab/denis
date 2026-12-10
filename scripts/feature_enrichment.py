@@ -27,7 +27,8 @@ for f_table, bedfile in zip(snakemake.input.hits_tables, snakemake.input.bed_tab
     # compute enrichment
     # compute unique_peaks as a peak can be annotated multiple times
     unique_peaks = len(bed)
-    counts = hits["feature"].value_counts(dropna=False)
+    # group by UROPA query name, so several queries on the same feature type (e.g. promoter and gene body) stay apart
+    counts = hits["name"].value_counts(dropna=False)
     enrichment = counts / unique_peaks
     
     motif_table = pd.DataFrame({"motif": motif_name, "feature": enrichment.index, "enrichment": enrichment.values, "nsites_bound": unique_peaks})

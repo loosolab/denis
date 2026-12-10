@@ -56,12 +56,14 @@ def run_meme(input_fasta, output_dir, threads=8, min_length=4, max_length=20, e_
                 f"-objfun {objfun}",
                 f"-minw {min_length}", # min motif length
                 f"-maxw {max_length}", # max motif length
-                f"-evt {e_value}", # stop when above e-value
-                f"-nmotifs {nmotifs}", # stop when x motifs found
+                f"-nmotifs {nmotifs}", # stop when x motifs found (MEME ignores this if -evt is given)
                 # f"-wnsites 0", # bias towards number of specified sites
                 f"-p {threads}", # number of threads
                 f"-brief $(wc -l < {input_fasta})"] # include sequence list if below given value
 
+    # stop when above e-value; a value <= 0 disables the cutoff so MEME stops after nmotifs instead
+    if e_value > 0:
+        meme_cmd.append(f"-evt {e_value}")
     if maxsites > 0:
         meme_cmd.append(f"-maxsites {maxsites}")
     if minsites > 0:
@@ -693,7 +695,7 @@ if __name__ == "__main__":
     optional.add_argument('-k', '--fit_func', default='curved', choices=['linear', 'curved'], help='What equation should be used for fitting and knee finding.')
     optional.add_argument('-n', '--min_len', default=4, type=int, help='Minimum motif width.')
     optional.add_argument('-m', '--max_len', default=20, type=int, help='Maximum motif width.')
-    optional.add_argument('-v', '--threshold', default=0.05, type=float, help='E-value threshold at which MEME will stop searching for motifs.')
+    optional.add_argument('-v', '--threshold', default=0.05, type=float, help='E-value threshold at which MEME will stop searching for motifs. Set <= 0 to disable it; MEME then stops after --nmotifs motifs.')
     optional.add_argument('-d', '--mod', default='zoops', choices=['oops', 'zoops', 'anr'], help="Distribution of motif sites. 'oops' = One Occurrence Per Sequence, 'zoops' = Zero or One Occurrence Per Sequence, 'anr' = Any Number of Repetitions. See https://meme-suite.org/meme/doc/meme.html?man_type=web")
     optional.add_argument('-b', '--objfun', default='classic', choices=['classic', 'de', 'se', 'cd', 'ce', 'nc'], help="How to calculate the motif's statistical significance, width and more. see https://meme-suite.org/meme/doc/meme.html?man_type=web")
     optional.add_argument('-a', '--nmotifs', default=30, type=int, help='Stop when x motifs are found.')

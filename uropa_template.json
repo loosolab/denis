@@ -1,19 +1,15 @@
 {
     "queries": [
         {
-            "feature": "LTR",
-            "distance": 100,
-            "internals": "True",
+            "name": "promoter",
+            "feature": "gene",
+            "feature.anchor": "start",
+            "distance": [1000, 500],
+            "internals": "False",
             "show.attributes": "all"
         },
         {
-            "feature": "promoter_proximal",
-            "feature.anchor": "end",
-            "distance": 0,
-            "internals": "True",
-            "show.attributes": "all"
-        },
-        {
+            "name": "gene_body",
             "feature": "gene",
             "feature.anchor": "start",
             "distance": 0,
@@ -21,7 +17,7 @@
             "show.attributes": "all"
         }
     ],
-    "priority": "False",
+    "priority": "True",
     "gtf": "",
     "bed": ""
 }
