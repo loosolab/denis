@@ -1,4 +1,6 @@
 import os
+import io
+import contextlib
 import glob
 import pandas as pd
 
@@ -78,20 +80,21 @@ ns2assoc = gene2go_annot.get_ns2assc()
 # ---------- Gene Ontology Enrichment Analysis ---------- #
 
 # setup enrichment analysis
-goeaobj = GOEnrichmentStudyNS(
+# newer goatools reject the prt keyword here, so silence the output instead
+with contextlib.redirect_stdout(io.StringIO()):
+    goeaobj = GOEnrichmentStudyNS(
         bg_genes["GeneID"], # List of protein-coding genes
         ns2assoc, # geneid/GO associations
         obo_graph, # Ontologies
         propagate_counts = False,
         alpha=0.05, # default significance cut-off
-        methods=['fdr_bh'], # use false discovery rate benjamini-hochberg procedure
-        prt=None)
+        methods=['fdr_bh']) # use false discovery rate benjamini-hochberg procedure
 
 # run enrichment analysis & find enriched GO terms
-go_terms = goeaobj.run_study(
-    ensmbl_to_entrez(annotations["gene_id"].tolist(), gene2ensembl),
-    prt=None # make silent
-)
+with contextlib.redirect_stdout(io.StringIO()): # make silent
+    go_terms = goeaobj.run_study(
+        ensmbl_to_entrez(annotations["gene_id"].tolist(), gene2ensembl)
+    )
 
 # filter significant
 significant_go_terms = [r for r in go_terms if r.p_fdr_bh < 0.05]
